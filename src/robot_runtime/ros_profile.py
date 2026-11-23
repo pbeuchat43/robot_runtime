@@ -33,7 +33,7 @@ def field_list(value, *, empty=False):
 
 def validate(source, unit_ids, *, check_paths=True):
     # Import here to avoid an import cycle with the base profile parser.
-    from .profile import absolute, identifier
+    from .profile import MAX_LAUNCH_MODES, absolute, identifier
     fields(source, ("schema_version", "python", "setup_scripts", "domain_id", "discovery", "topics", "services"), ("parameters", "snapshots", "actions", "commands"))
     if type(source["schema_version"]) is not int or source["schema_version"] != 1:
         raise Fault("invalid_ros_profile", "Unsupported ROS schema")
@@ -62,8 +62,8 @@ def validate(source, unit_ids, *, check_paths=True):
                 fields(spec, (*shared, "qos", "max_rate_hz", "stale_after_seconds", "max_serialized_bytes", "max_json_bytes"), ("fields", "projection", "active_modes"))
                 if "active_modes" in spec:
                     modes = spec["active_modes"]
-                    if not isinstance(modes, list) or not 1 <= len(modes) <= 32:
-                        raise Fault("invalid_ros_profile", "Topic active modes require one to 32 declared launches")
+                    if not isinstance(modes, list) or not 1 <= len(modes) <= MAX_LAUNCH_MODES:
+                        raise Fault("invalid_ros_profile", f"Topic active modes require one to {MAX_LAUNCH_MODES} declared launches")
                     for mode in modes:
                         identifier(mode)
                     if len(set(modes)) != len(modes):

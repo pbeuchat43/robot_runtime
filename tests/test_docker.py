@@ -145,10 +145,10 @@ class DockerPolicyTests(unittest.TestCase):
 
 
 class DockerProfileTests(unittest.TestCase):
-    def test_mode_bound_is_32(self):
+    def test_mode_bound_is_40(self):
         value = test_core.profile()
         unit = value["units"][0]
-        unit["launch_modes"] = [dict(id="mode" + str(i), label="Mode", argv=unit["argv"]) for i in range(32)]
+        unit["launch_modes"] = [dict(id="mode" + str(i), label="Mode", argv=unit["argv"]) for i in range(40)]
         validate(value)
         unit["launch_modes"].append(dict(id="extra", label="Extra", argv=unit["argv"]))
         with self.assertRaises(Fault):

@@ -12,6 +12,7 @@ from .common import Fault, dumps, fields, loads, text
 
 IDENTIFIER = re.compile(r"[a-z][a-z0-9_-]{0,31}\Z")
 ENVIRONMENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*\Z")
+MAX_LAUNCH_MODES = 40
 
 
 def identifier(value):
@@ -62,8 +63,8 @@ def validate_selections(unit, modes):
         if "default_launch_mode" in unit or any("selections" in mode for mode in modes):
             raise Fault("invalid_profile", "Mode selections require declared launch selections")
         return
-    if not isinstance(selections, list) or not 1 <= len(selections) <= 3:
-        raise Fault("invalid_profile", "Declare one to three independent launch selections")
+    if not isinstance(selections, list) or not 1 <= len(selections) <= 4:
+        raise Fault("invalid_profile", "Declare one to four independent launch selections")
     choices = {}
     for selection in selections:
         fields(selection, ("id", "label", "choices"))
@@ -130,8 +131,8 @@ def validate(value, *, check_paths=True):
             if type(timeout) not in (int, float) or not math.isfinite(timeout) or not .1 <= timeout <= 5:
                 raise Fault("invalid_profile", "Preparation requires a finite 0.1–5 second deadline")
         modes = unit.get("launch_modes", [])
-        if not isinstance(modes, list) or len(modes) > 32:
-            raise Fault("invalid_profile", "Declare at most 32 launch modes")
+        if not isinstance(modes, list) or len(modes) > MAX_LAUNCH_MODES:
+            raise Fault("invalid_profile", f"Declare at most {MAX_LAUNCH_MODES} launch modes")
         seen = set()
         for mode in modes:
             fields(mode, ("id", "label", "argv"), ("selections", "docker"))

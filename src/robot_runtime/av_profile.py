@@ -5,7 +5,7 @@ import ipaddress
 from pathlib import Path
 
 from .common import Fault, fields, text
-from .profile import absolute, identifier
+from .profile import MAX_LAUNCH_MODES, absolute, identifier
 
 
 def validate(value, units):
@@ -91,7 +91,7 @@ def validate(value, units):
                         ids.add(key)
                         if "active_modes" in choice:
                             modes = choice["active_modes"]
-                            if (not isinstance(modes, list) or not 1 <= len(modes) <= 32 or
+                            if (not isinstance(modes, list) or not 1 <= len(modes) <= MAX_LAUNCH_MODES or
                                     any(not isinstance(m, str) for m in modes) or
                                     len(set(modes)) != len(modes) or not set(modes) <= declared_modes):
                                 raise Fault("invalid_profile", "Video choices require unique installed owner launch modes")

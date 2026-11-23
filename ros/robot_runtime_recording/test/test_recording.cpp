@@ -22,6 +22,13 @@ int main(){try{
   widescreen["source"]["height"]=361;rejected=false;
   try{Settings invalid(widescreen);}catch(...){rejected=true;}
   require(rejected,"undeclared recording dimensions admitted");
+  auto zed=config;
+  zed["source"]={{"backend","zed"},{"source_id","zed:12345678"},
+                 {"width",1280},{"height",720},{"frame_topic","/fixture/frames"}};
+  require(Settings(zed).source_id=="zed:12345678","ZED recording source rejected");
+  zed["source"]["source_id"]="oak:12345678";rejected=false;
+  try{Settings invalid(zed);}catch(...){rejected=true;}
+  require(rejected,"mismatched ZED source identity admitted");
   std::ifstream boot_file("/proc/sys/kernel/random/boot_id");std::string boot;boot_file>>boot;
   {
     Session session(Settings(config),std::string(32,'c'),directory/"source-state.json");
