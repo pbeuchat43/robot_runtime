@@ -26,11 +26,7 @@ names independently of executable spelling. The canonical repository is
 - Share command policy between adapters. Keep requested operations, source state, observed state, and freshness distinct.
 - Use proportionate verification. `tests/README.md` describes unit, native ROS, systemd, CLI, browser, packaging, and resource checks. Preserve valid evidence instead of repeating unrelated checks.
 - New project material uses MIT, copyright Paul N. Beuchat. Preserve licensing and attribution of reused third-party material.
-- `main` is the verified baseline; `dev` is for development. Work on feature or
-  maintenance branches from `dev`. Squash into `dev` after the user's finish
-  confirmation. Promote `main` only with separate agreement on a coordinated
-  milestone, then synchronize `dev`. Follow the user's global preferences for
-  history retention and cleanup. Passing checks alone does not authorize promotion.
+- Follow the shared [repository setup and release guide](docs/repository-setup-and-releases.md) for branching, integration and releases.
 - Coordinate public interface/configuration changes with affected consumers.
   Update package/interface versions and `robot_deployment/sources.json` pins
   where required; record compatibility, rebuild requirements and tested revisions.
