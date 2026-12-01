@@ -1,5 +1,7 @@
 # Repository guidance
 
+Follow the [Lucid Conduct naming conventions](docs/naming-conventions.md) when introducing or reviewing names.
+
 Read `README.md`, `docs/repository-charter.md`, and `docs/integration-contract.md`
 before changing behavior. They define scope, ownership, and operating policies.
 For shared ownership and system boundaries, read the current
