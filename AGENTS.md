@@ -2,6 +2,9 @@
 
 Follow the [Lucid Conduct naming conventions](docs/naming-conventions.md) when introducing or reviewing names.
 
+Use the [code structure and control flow guide](docs/code-structure-and-control-flow.md) when organizing implementation code.
+Use the [interface ownership and behavioral contracts guide](docs/interface-ownership-and-behavioral-contracts.md) when defining or changing a public interface.
+
 Read `README.md`, `docs/repository-charter.md`, and `docs/integration-contract.md`
 before changing behavior. They define scope, ownership, and operating policies.
 For shared ownership and system boundaries, read the current
