@@ -33,7 +33,7 @@ Start with the [operator guide](docs/runtime-operator-guide.md) for standalone i
 
 ## Development
 
-The canonical repository is [pbeuchat43/robot_runtime](https://github.com/pbeuchat43/robot_runtime). `main` is the default verified integration baseline; `dev` contains consolidated development work. Promotion to `main` remains a separate coordinated milestone. GitHub hosting does not imply a configured CI pipeline.
+The canonical repository is [pbeuchat43/robot_runtime](https://github.com/pbeuchat43/robot_runtime). See the shared [repository setup and release guide](docs/repository-setup-and-releases.md) for the development workflow. GitHub hosting does not imply a configured CI pipeline.
 
 Follow [AGENTS.md](AGENTS.md). Execution checks run on the reserved development host `jah` with isolated resources. Existing deployments are outside this repository's ordinary development scope. Numerical objectives remain provisional: discuss difficult targets before prolonged optimization or changing their values.
 

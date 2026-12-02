@@ -8,7 +8,7 @@ This charter defines project responsibilities, release scope, and operating poli
 
 Runtime management and browser support belong in one repository because commands, authorization, state reporting, and their presentation evolve together. They retain internal boundaries: the runtime core can be operated through a CLI without a running web server, and websites consume shared services rather than implement their own robot control rules.
 
-The canonical repository is [pbeuchat43/robot_runtime](https://github.com/pbeuchat43/robot_runtime), with `main` as the default integration branch and `dev` for development. The project uses the [MIT License](../LICENSE), copyright Paul N. Beuchat. It must be usable on a prepared ROS 2 machine without a particular workspace layout or robot provider.
+The canonical repository is [pbeuchat43/robot_runtime](https://github.com/pbeuchat43/robot_runtime). The shared [repository setup and release guide](repository-setup-and-releases.md) defines the development workflow. The project uses the [MIT License](../LICENSE), copyright Paul N. Beuchat. It must be usable on a prepared ROS 2 machine without a particular workspace layout or robot provider.
 
 ## Ownership
 
